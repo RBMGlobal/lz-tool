@@ -256,9 +256,9 @@ the season note as the marker's description, so the waypoint arrives with the sa
 facts as the brief rather than as a bare pin.
 
 The TAK package is a standard Mission Package — `MANIFEST/manifest.xml` plus one
-`<folder>/<folder>.cot`, waypoint CoT type `b-m-p-w`, marked in the same magenta the
-imagery uses. It is written from scratch in both versions with no libraries: the web
-app builds the zip itself.
+`<folder>/<folder>.cot` containing a standalone Unknown Ground marker (`a-u-G`).
+In ATAK, tap the imported point and open **Details** to change its marker type
+or select **Send** to share it with a contact. The web app builds the ZIP locally.
 
 **This tool stands alone.** It shares no code, no files and no state with the PED tool
 — separate folder, separate page, works with the PED tool absent. The TAK layout
