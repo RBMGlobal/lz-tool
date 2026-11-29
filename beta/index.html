@@ -1852,10 +1852,9 @@ $("file").onchange=async e=>{
 
 /* ─────────────── waypoint exports: GPX, KML, TAK data package ───────────────
    Standalone — no libraries. The TAK output is a plain ATAK/WinTAK Mission
-   Package (MANIFEST/manifest.xml plus one <folder>/<folder>.cot, waypoint CoT
-   type b-m-p-w), so it imports on its own and alongside anything else. */
-const WAYPOINT_COT="b-m-p-w";
-const COT_ARGB=(0xFF000000|0xFF2D95)|0;     // the magenta the imagery uses
+   Package (MANIFEST/manifest.xml plus one <folder>/<folder>.cot, standalone Unknown Ground
+   marker), so it imports on its own and alongside anything else. */
+const GROUND_POINT_COT="a-u-G";
 const esc=s=>String(s).replace(/[<>&'"]/g,c=>
   ({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"}[c]));
 const uuid4=()=>(crypto&&crypto.randomUUID)?crypto.randomUUID()
@@ -1946,17 +1945,14 @@ function wpKML(fix,name,desc,ter){
 function wpCOT(fix,name,desc,uid,ter){
   const {t,s}=cotStamp(),hae=ter?ter.m.toFixed(1):"9999999.0";
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<event version="2.0" uid="${esc(uid)}" type="${WAYPOINT_COT}" how="h-g-i-g-o"
+<event version="2.0" uid="${esc(uid)}" type="${GROUND_POINT_COT}" how="h-g-i-g-o"
        time="${t}" start="${t}" stale="${s}">
   <point lat="${fix.lat.toFixed(7)}" lon="${fix.lon.toFixed(7)}" hae="${hae}" ce="9999999.0" le="9999999.0"/>
   <detail>
     <contact callsign="${esc(name)}"/>
     <status readiness="true"/>
     <archive/>
-    <color argb="${COT_ARGB}"/>
     <remarks>${esc(desc)}</remarks>
-    <link uid="${esc(uid)}" production_time="${t}" type="${WAYPOINT_COT}"
-          parent_callsign="LZ BRIEF" relation="p-p"/>
   </detail>
 </event>
 `}
